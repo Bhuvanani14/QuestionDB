@@ -1,0 +1,12 @@
+{
+  "name": "questiondb-explorer",
+  "version": "1.0.0",
+  "description": "QuestionDB 141k+ Technical & Core Reasoning Question Explorer backed by MongoDB Atlas",
+  "private": true,
+  "engines": {
+    "node": ">=18.x"
+  },
+  "dependencies": {
+    "mongodb": "^6.16.0"
+  }
+}

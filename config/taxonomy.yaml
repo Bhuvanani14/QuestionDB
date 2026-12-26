@@ -1,0 +1,324 @@
+# Assessment Taxonomy Configuration
+# Part A: Core Reasoning (Shared across School & College students)
+# Part B: Role Skills (Target role-specific competencies, Levels 0-4)
+# UG Branches: 31 Engineering branches across 3 tiers
+
+part_a_core_reasoning:
+  - code: QUANT
+    name: Quantitative
+    description: Numerical reasoning, arithmetic, algebra, calculus, probability, quantitative aptitude, and mathematical modeling.
+  - code: LOGIC
+    name: Logical & Analytical
+    description: Deductive and inductive reasoning, syllogisms, formal logic, pattern recognition, analytical puzzles, and critical evaluation.
+  - code: VERBAL
+    name: Verbal
+    description: Reading comprehension, vocabulary, grammar, technical writing clarity, argument analysis, and linguistic inference.
+  - code: DATA_LIT
+    name: Data & Information Literacy
+    description: Interpreting tables, charts, datasets, SQL/database querying, statistical summaries, KPIs, and information extraction.
+  - code: SCI_REASON
+    name: Scientific Reasoning
+    description: Hypothesis testing, experimental principles, physics, chemistry, biology, thermodynamics, materials, and natural sciences.
+  - code: COMP_THINK
+    name: Computational Thinking
+    description: Algorithms, data structures, decomposition, abstraction, coding logic, complexity analysis, and systems/software design.
+  - code: SPATIAL_VIS
+    name: Spatial & Visual Reasoning
+    description: Geometry, 2D/3D transformations, CAD/engineering graphics, spatial navigation, circuits/schematics, and visual pattern mapping.
+  - code: APPLIED_PS
+    name: Applied Problem Solving
+    description: Multi-step real-world engineering, business, operational, and domain troubleshooting scenarios combining constraints and trade-offs.
+
+part_b_role_skill_levels:
+  0:
+    name: Not yet
+    meaning: No working knowledge
+    difficulty_band: Awareness
+  1:
+    name: Foundational
+    meaning: Knows the concepts
+    difficulty_band: Easy
+  2:
+    name: Working
+    meaning: Can do it with guidance
+    difficulty_band: Medium
+  3:
+    name: Job-ready
+    meaning: Can do it alone at entry level
+    difficulty_band: Hard
+  4:
+    name: Advanced
+    meaning: Beyond what an entry-level job needs
+    difficulty_band: Expert
+
+ug_branches:
+  Core & Popular Branches:
+    - Computer Science & Engineering (CSE)
+    - Mechanical Engineering
+    - Civil Engineering
+    - Electrical Engineering
+    - Electronics & Communication Engineering (ECE)
+    - Information Technology (IT)
+    - Chemical Engineering
+  Specialized & Emerging Branches:
+    - Artificial Intelligence & Machine Learning (AI/ML)
+    - Data Science / Big Data Analytics
+    - Cybersecurity
+    - Robotics & Automation
+    - Cloud Computing
+    - Software Engineering
+  Additional Engineering Branches:
+    - Aeronautical Engineering
+    - Aerospace Engineering
+    - Agricultural Engineering
+    - Biomedical Engineering
+    - Biotechnology Engineering
+    - Automobile Engineering
+    - Environmental Engineering
+    - Food Technology
+    - Genetic Engineering
+    - Marine & Ocean Engineering
+    - Metallurgical Engineering
+    - Nuclear Science & Engineering
+    - Oil Technology / Petroleum Engineering
+    - Production & Industrial Engineering
+    - Pharmaceutical Technology (B-Pharma Tech)
+    - Textile Chemistry
+    - Transportation Engineering
+    - Geo-Science Engineering
+
+target_roles:
+  Data Analyst:
+    default_branch: Data Science / Big Data Analytics
+    skills:
+      - SQL
+      - Excel/Sheets
+      - Statistics
+      - Data Visualisation
+      - Python
+      - Communication Insights
+  Software Engineer:
+    default_branch: Software Engineering
+    skills:
+      - Data Structures & Algorithms
+      - Programming Languages
+      - Databases & SQL
+      - System Design & Architecture
+      - Operating Systems & Networks
+      - Testing & Debugging
+  AI/ML Engineer:
+    default_branch: Artificial Intelligence & Machine Learning (AI/ML)
+    skills:
+      - Machine Learning Algorithms
+      - Deep Learning & Neural Networks
+      - Python & ML Frameworks
+      - Probability & Linear Algebra
+      - Feature Engineering & MLOps
+      - Model Evaluation & Ethics
+  Data Scientist:
+    default_branch: Data Science / Big Data Analytics
+    skills:
+      - Statistical Modeling
+      - Python & R
+      - Machine Learning
+      - SQL & Big Data
+      - Experimentation & Causal Inference
+      - Business Storytelling
+  Cybersecurity Analyst:
+    default_branch: Cybersecurity
+    skills:
+      - Network Security
+      - Cryptography & IAM
+      - Threat Intelligence & Vulnerabilities
+      - Application & Web Security
+      - Incident Response & Forensics
+      - Governance & Risk Compliance
+  Cloud & DevOps Engineer:
+    default_branch: Cloud Computing
+    skills:
+      - Cloud Architecture (AWS/Azure/GCP)
+      - Containers & Orchestration
+      - Linux & Networking
+      - CI/CD & Infrastructure as Code
+      - Monitoring & Reliability
+      - Cloud Security
+  IT Systems & Network Engineer:
+    default_branch: Information Technology (IT)
+    skills:
+      - Computer Networks
+      - Database Administration
+      - Operating Systems & Linux
+      - Web Technologies
+      - Enterprise IT & Troubleshooting
+      - Information Security
+  Mechanical Design Engineer:
+    default_branch: Mechanical Engineering
+    skills:
+      - Engineering Mechanics & Dynamics
+      - Thermodynamics & Heat Transfer
+      - Fluid Mechanics
+      - Strength of Materials & Machine Design
+      - Manufacturing Processes
+      - CAD/CAM & Engineering Drawing
+  Civil Structural Engineer:
+    default_branch: Civil Engineering
+    skills:
+      - Structural Analysis & RCC Design
+      - Geotechnical & Soil Mechanics
+      - Surveying & Construction Management
+      - Fluid Mechanics & Hydrology
+      - Concrete & Building Materials
+      - Environmental & Highway Engineering
+  Electrical Power Engineer:
+    default_branch: Electrical Engineering
+    skills:
+      - Circuit Theory & Networks
+      - Electrical Machines & Drives
+      - Power Systems & Protection
+      - Control Systems
+      - Power Electronics
+      - Electrical Measurements & Instrumentation
+  ECE Embedded & Comms Engineer:
+    default_branch: Electronics & Communication Engineering (ECE)
+    skills:
+      - Analog & Digital Electronics
+      - Signals & Systems
+      - Communication Systems & RF
+      - Microprocessors & Embedded Systems
+      - VLSI & Semiconductor Devices
+      - Electromagnetics & Antennas
+  Chemical Process Engineer:
+    default_branch: Chemical Engineering
+    skills:
+      - Process Calculations & Thermodynamics
+      - Fluid & Particle Mechanics
+      - Heat & Mass Transfer
+      - Chemical Reaction Engineering
+      - Process Control & Plant Design
+      - Organic & Inorganic Process Technology
+  Robotics & Automation Engineer:
+    default_branch: Robotics & Automation
+    skills:
+      - Kinematics & Dynamics
+      - Control Systems & PLC
+      - Sensors & Actuators
+      - Embedded Systems & ROS
+      - Computer Vision & Perception
+      - Mechatronics Design
+  Aerospace & Aeronautical Engineer:
+    default_branch: Aerospace Engineering
+    skills:
+      - Aerodynamics & Flight Mechanics
+      - Propulsion Systems
+      - Aerospace Structures & Materials
+      - Avionics & Flight Control
+      - Orbital Mechanics & Space Systems
+      - Computational Fluid Dynamics
+  Biomedical & Biotech Engineer:
+    default_branch: Biomedical Engineering
+    skills:
+      - Medical Instrumentation & Imaging
+      - Biomaterials & Biomechanics
+      - Molecular Biology & Genetics
+      - Bioprocess Engineering
+      - Bioinformatics & Biostatistics
+      - Clinical & Regulatory Standards
+  Automobile Engineer:
+    default_branch: Automobile Engineering
+    skills:
+      - Internal Combustion & EV Powertrains
+      - Vehicle Dynamics & Chassis
+      - Automotive Electronics
+      - Thermodynamics & Emissions
+      - Automotive Materials & Safety
+      - Diagnostics & Maintenance
+  Environmental Engineer:
+    default_branch: Environmental Engineering
+    skills:
+      - Water & Wastewater Treatment
+      - Air Pollution & Climate Systems
+      - Solid Waste Management
+      - Environmental Chemistry & Ecology
+      - Environmental Impact Assessment
+      - Sustainable Energy Systems
+  Petroleum & Energy Engineer:
+    default_branch: Oil Technology / Petroleum Engineering
+    skills:
+      - Reservoir Engineering
+      - Drilling & Well Completion
+      - Petroleum Geology & Geophysics
+      - Production & Refining Processes
+      - Energy Economics & Safety
+      - Fluid Phase Behavior
+  Metallurgical & Materials Engineer:
+    default_branch: Metallurgical Engineering
+    skills:
+      - Physical Metallurgy & Phase Diagrams
+      - Extractive Metallurgy
+      - Materials Characterization
+      - Corrosion & Surface Engineering
+      - Mechanical Behavior of Materials
+      - Heat Treatment & Alloy Design
+  Nuclear Engineer:
+    default_branch: Nuclear Science & Engineering
+    skills:
+      - Nuclear Physics & Reactor Theory
+      - Radiation Protection & Shielding
+      - Thermal Hydraulics
+      - Nuclear Fuel Cycle & Materials
+      - Reactor Safety & Instrumentation
+      - Fusion & Applied Nuclear Tech
+  Industrial & Production Engineer:
+    default_branch: Production & Industrial Engineering
+    skills:
+      - Operations Research & Optimization
+      - Quality Control & Six Sigma
+      - Supply Chain & Inventory Management
+      - Lean Manufacturing & Work Study
+      - Production Planning & Scheduling
+      - Ergonomics & Industrial Safety
+  Pharmaceutical Technologist:
+    default_branch: Pharmaceutical Technology (B-Pharma Tech)
+    skills:
+      - Pharmaceutics & Formulation
+      - Pharmacology & Medicinal Chemistry
+      - Pharmaceutical Analysis & QA
+      - Biopharmaceutics & Pharmacokinetics
+      - Regulatory Affairs & GMP
+      - Drug Delivery Systems
+  Agricultural & Food Engineer:
+    default_branch: Agricultural Engineering
+    skills:
+      - Soil & Water Conservation
+      - Farm Machinery & Precision Ag
+      - Food Processing & Preservation
+      - Food Microbiology & Safety
+      - Post-Harvest Engineering
+      - Agro-Process Automation
+  Marine & Geo-Science Engineer:
+    default_branch: Marine & Ocean Engineering
+    skills:
+      - Naval Architecture & Hydrodynamics
+      - Offshore & Coastal Engineering
+      - Geology & Mineralogy
+      - Geophysics & Remote Sensing
+      - Marine Propulsion & Systems
+      - Geotechnical Exploration
+  Transportation & Textile Engineer:
+    default_branch: Transportation Engineering
+    skills:
+      - Traffic Engineering & Mobility
+      - Pavement & Transit Systems
+      - Logistics & Fleet Optimization
+      - Fiber & Polymer Chemistry
+      - Dyeing, Finishing & Textile Testing
+      - Sustainable Infrastructure & Materials
+  General Aptitude & Core Readiness:
+    default_branch: Computer Science & Engineering (CSE)
+    skills:
+      - Quantitative Aptitude
+      - Analytical & Logical Reasoning
+      - Verbal Communication
+      - Data Interpretation
+      - Scientific & Technical Literacy
+      - Problem Solving & Critical Thinking

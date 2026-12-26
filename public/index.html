@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QuestionDB — 141k+ Technical & Core Reasoning Explorer</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --card: #1a2540;
+    --border: #2a3a5e;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --purple: #c084fc;
+  }
+  * { box-sizing: border-box; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+  header {
+    padding: 20px 28px;
+    background: linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner { max-width: 1380px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .brand h1 { margin: 0; font-size: 22px; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .brand p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .status-pill { font-size: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.4); color: #86efac; }
+
+  .container { max-width: 1380px; margin: 0 auto; padding: 20px 24px 56px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .kpi .val { font-size: 24px; font-weight: 700; margin-top: 4px; color: var(--text); }
+  .kpi .sub { font-size: 12px; color: var(--accent); margin-top: 2px; }
+
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+  .presets span { font-size: 12px; color: var(--muted); margin-right: 4px; }
+  .preset-btn {
+    background: var(--surface); color: #cbd5e1; border: 1px solid var(--border);
+    padding: 6px 11px; border-radius: 999px; font-size: 12px; cursor: pointer; font-weight: 500;
+  }
+  .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px; background: var(--surface); padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px; }
+  .filters label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 5px; }
+  .filters input, .filters select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border); background: #0b1120; color: var(--text); font-size: 13px; }
+  .filters input:focus, .filters select:focus { outline: none; border-color: var(--accent); }
+
+  .actions { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; }
+  button.primary { background: var(--accent); color: #0b1120; border: none; border-radius: 6px; padding: 8px 16px; font-weight: 700; cursor: pointer; font-size: 13px; }
+  button.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 13px; font-weight: 600; cursor: pointer; font-size: 13px; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .q-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 14px; }
+  .q-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; font-size: 12px; }
+  .badge { padding: 3px 9px; border-radius: 999px; background: #0b1120; border: 1px solid var(--border); color: #cbd5e1; }
+  .badge.part-a { border-color: var(--accent); color: #7dd3fc; }
+  .badge.part-b { border-color: var(--purple); color: #e9d5ff; }
+  .badge.level { border-color: var(--amber); color: #fde68a; }
+  .badge.branch { border-color: var(--green); color: #86efac; }
+  .q-context { background: #0b1120; border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 4px; margin-bottom: 12px; font-size: 13px; color: #cbd5e1; white-space: pre-wrap; max-height: 180px; overflow-y: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .q-text { font-size: 15px; line-height: 1.55; margin-bottom: 12px; white-space: pre-wrap; }
+  .opts { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; }
+  .opts li { padding: 8px 12px; border-radius: 6px; background: #0b1120; border: 1px solid var(--border); font-size: 13.5px; }
+  .opts li.correct { border-color: var(--green); background: rgba(34, 197, 94, 0.13); color: #bbf7d0; font-weight: 600; }
+  .ans-box { background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.45); padding: 10px 12px; border-radius: 6px; margin-bottom: 10px; font-size: 13px; white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .exp-box { background: #0b1120; padding: 10px 12px; border-radius: 6px; font-size: 13px; color: #cbd5e1; white-space: pre-wrap; }
+  .scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; margin-top: 12px; }
+  .score-item { background: #0b1120; padding: 5px 8px; border-radius: 5px; border: 1px solid #1e293b; font-size: 11px; color: var(--muted); }
+  .score-bar { height: 4px; background: #1e293b; border-radius: 2px; margin-top: 4px; overflow: hidden; }
+  .score-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .pager { display: flex; gap: 10px; align-items: center; }
+  .loading { text-align: center; padding: 40px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>QuestionDB Assessment Explorer</h1>
+      <p>Part A: Core Reasoning (8 Metrics) &bull; Part B: Role Skills (Levels 0–4) &bull; 31 Engineering UG Branches</p>
+    </div>
+    <div class="status-pill" id="backendBadge">Connecting to MongoDB Atlas...</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">Verified Unique Questions</div><div class="val" id="kpiTotal">—</div><div class="sub">0% duplicates (SHA-256 + MinHash LSH)</div></div>
+    <div class="kpi"><div class="label">Part A: Core Reasoning</div><div class="val">8 Metrics</div><div class="sub">Full 8-metric vector per question</div></div>
+    <div class="kpi"><div class="label">Part B: Role Skill Levels</div><div class="val">0 – 4</div><div class="sub">Not yet → Foundational → Job-ready → Advanced</div></div>
+    <div class="kpi"><div class="label">UG Engineering Branches</div><div class="val" id="kpiBranches">31</div><div class="sub">Core, Emerging & Additional Branches</div></div>
+    <div class="kpi"><div class="label">Mean Quality Score</div><div class="val" id="kpiQuality">—</div><div class="sub">Strict floor &ge; 0.70 + JSON Schema</div></div>
+  </div>
+
+  <div class="presets">
+    <span>Quick Presets:</span>
+    <button class="preset-btn" onclick="applyPreset({role:'Data Analyst', skill:'SQL', level:'3'})">Data Analyst &bull; SQL (Job-ready L3)</button>
+    <button class="preset-btn" onclick="applyPreset({role:'Data Analyst', skill:'Excel/Sheets'})">Data Analyst &bull; Excel/Sheets</button>
+    <button class="preset-btn" onclick="applyPreset({role:'Data Analyst', skill:'Statistics'})">Data Analyst &bull; Statistics</button>
+    <button class="preset-btn" onclick="applyPreset({role:'Data Analyst', skill:'Data Visualisation'})">Data Analyst &bull; Data Visualisation</button>
+    <button class="preset-btn" onclick="applyPreset({part_a:'Spatial & Visual Reasoning'})">Part A &bull; Spatial & Visual</button>
+    <button class="preset-btn" onclick="applyPreset({branch:'Cybersecurity'})">Cybersecurity</button>
+    <button class="preset-btn" onclick="applyPreset({branch:'Mechanical Engineering'})">Mechanical Engineering</button>
+  </div>
+
+  <div class="filters">
+    <div>
+      <label>Full-Text Search ($text)</label>
+      <input id="q" type="text" placeholder="e.g. JOIN, Carnot, DNA, probability..." />
+    </div>
+    <div>
+      <label>Part A: Core Reasoning</label>
+      <select id="part_a"><option value="">All 8 Metrics</option></select>
+    </div>
+    <div>
+      <label>Part B: Target Role</label>
+      <select id="role"><option value="">All Roles</option></select>
+    </div>
+    <div>
+      <label>Part B: Role Skill</label>
+      <select id="skill"><option value="">All Skills</option></select>
+    </div>
+    <div>
+      <label>Part B: Skill Level (0–4)</label>
+      <select id="level">
+        <option value="">All Levels (0–4)</option>
+        <option value="0">0 - Not yet (No working knowledge)</option>
+        <option value="1">1 - Foundational (Knows the concepts)</option>
+        <option value="2">2 - Working (Can do it with guidance)</option>
+        <option value="3">3 - Job-ready (Can do it alone at entry level)</option>
+        <option value="4">4 - Advanced (Beyond entry-level job)</option>
+      </select>
+    </div>
+    <div>
+      <label>UG Engineering Branch (31)</label>
+      <select id="branch"><option value="">All 31 Branches</option></select>
+    </div>
+    <div>
+      <label>Difficulty</label>
+      <select id="difficulty">
+        <option value="">All Difficulties</option>
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+        <option value="Expert">Expert</option>
+      </select>
+    </div>
+    <div>
+      <label>Source</label>
+      <select id="source"><option value="">All Sources</option></select>
+    </div>
+  </div>
+
+  <div class="actions">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="primary" onclick="page=1; loadQuestions()">Apply Filters</button>
+      <button class="secondary" onclick="resetFilters()">Reset</button>
+      <button class="secondary" onclick="exportCsv()">Export Filtered CSV (up to 2,000)</button>
+    </div>
+    <div class="pager">
+      <button class="secondary" id="prevBtn" onclick="page--; loadQuestions()">Prev</button>
+      <span id="pageInfo" style="font-size:13px;color:var(--muted);">Loading...</span>
+      <button class="secondary" id="nextBtn" onclick="page++; loadQuestions()">Next</button>
+    </div>
+  </div>
+
+  <div id="results"><div class="loading">Loading questions from MongoDB Atlas...</div></div>
+</div>
+
+<script>
+let page = 1;
+const pageSize = 20;
+let roleSkillMap = {};
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function getParams() {
+  const p = new URLSearchParams();
+  for (const id of ['q','part_a','role','skill','level','branch','difficulty','source']) {
+    const v = document.getElementById(id).value.trim();
+    if (v) p.set(id, v);
+  }
+  p.set('page', page);
+  p.set('page_size', pageSize);
+  return p;
+}
+
+async function initMeta() {
+  try {
+    const res = await fetch('/api/meta');
+    const m = await res.json();
+    if (m.error) throw new Error(m.error);
+
+    document.getElementById('backendBadge').textContent = `Live: ${m.backend}`;
+    document.getElementById('kpiTotal').textContent = m.total.toLocaleString();
+    document.getElementById('kpiBranches').textContent = m.branches.length;
+    document.getElementById('kpiQuality').textContent = m.avg_quality;
+
+    const fill = (id, arr) => {
+      const sel = document.getElementById(id);
+      arr.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.name;
+        opt.textContent = `${item.name} (${item.count.toLocaleString()})`;
+        sel.appendChild(opt);
+      });
+    };
+    fill('part_a', m.part_a);
+    fill('role', m.roles);
+    fill('branch', m.branches);
+    fill('source', m.sources);
+    roleSkillMap = m.role_skills;
+    updateSkillDropdown();
+    document.getElementById('role').addEventListener('change', updateSkillDropdown);
+    document.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter') { page = 1; loadQuestions(); } });
+    loadQuestions();
+  } catch (err) {
+    document.getElementById('backendBadge').textContent = 'Connection Error';
+    document.getElementById('results').innerHTML = `<div class="q-card">Error connecting to API: ${esc(err.message)}</div>`;
+  }
+}
+
+function updateSkillDropdown() {
+  const role = document.getElementById('role').value;
+  const sel = document.getElementById('skill');
+  sel.innerHTML = '<option value="">All Skills</option>';
+  const list = role ? (roleSkillMap[role] || []) : Object.values(roleSkillMap).flat();
+  const seen = new Set();
+  list.forEach(item => {
+    if (seen.has(item.name)) return;
+    seen.add(item.name);
+    const opt = document.createElement('option');
+    opt.value = item.name;
+    opt.textContent = role ? `${item.name} (${item.count.toLocaleString()})` : item.name;
+    sel.appendChild(opt);
+  });
+}
+
+function resetFilters() {
+  for (const id of ['q','part_a','role','skill','level','branch','difficulty','source']) {
+    document.getElementById(id).value = '';
+  }
+  updateSkillDropdown();
+  page = 1;
+  loadQuestions();
+}
+
+function applyPreset(cfg) {
+  for (const id of ['q','part_a','role','skill','level','branch','difficulty','source']) {
+    document.getElementById(id).value = '';
+  }
+  if (cfg.role) {
+    document.getElementById('role').value = cfg.role;
+    updateSkillDropdown();
+  }
+  for (const [k, v] of Object.entries(cfg)) {
+    if (k !== 'role' && document.getElementById(k)) {
+      document.getElementById(k).value = v;
+    }
+  }
+  page = 1;
+  loadQuestions();
+}
+
+function exportCsv() {
+  window.location.href = '/api/export_csv?' + getParams().toString();
+}
+
+async function loadQuestions() {
+  const box = document.getElementById('results');
+  box.innerHTML = '<div class="loading">Querying MongoDB Atlas...</div>';
+  try {
+    const res = await fetch('/api/questions?' + getParams().toString());
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+
+    const totalPages = Math.max(1, Math.ceil(data.total / pageSize));
+    document.getElementById('pageInfo').textContent =
+      `Showing ${data.items.length} of ${data.total.toLocaleString()} matches (Page ${page} / ${totalPages.toLocaleString()})`;
+    document.getElementById('prevBtn').disabled = page <= 1;
+    document.getElementById('nextBtn').disabled = page >= totalPages;
+
+    if (!data.items.length) {
+      box.innerHTML = '<div class="q-card">No matching questions found. Try clearing one or more filters.</div>';
+      return;
+    }
+
+    box.innerHTML = data.items.map(item => {
+      const opts = item.options || [];
+      let optsHtml = '';
+      if (opts.length) {
+        optsHtml = '<ul class="opts">' + opts.map((o, i) => {
+          const lbl = String.fromCharCode(65 + i);
+          const cls = i === item.correct_option_index ? 'correct' : '';
+          return `<li class="${cls}"><strong>${lbl}.</strong> ${esc(o)}${cls ? ' &check;' : ''}</li>`;
+        }).join('') + '</ul>';
+      } else {
+        optsHtml = `<div class="ans-box"><strong>Verified Answer (${esc(item.question_type.toUpperCase())}):</strong>\n${esc(item.correct_answer)}</div>`;
+      }
+      const ctxHtml = item.context ? `<div class="q-context"><strong>Context / Schema:</strong>\n${esc(item.context)}</div>` : '';
+      const scoresHtml = Object.entries(item.part_a_scores || {})
+        .sort((a,b) => b[1] - a[1])
+        .map(([k,v]) => `
+          <div class="score-item">
+            <div style="display:flex;justify-content:space-between;"><span>${esc(k)}</span><strong>${v}</strong></div>
+            <div class="score-bar"><div class="score-fill" style="width:${Math.round(v*100)}%"></div></div>
+          </div>`).join('');
+
+      return `
+        <div class="q-card">
+          <div class="q-meta">
+            <span class="badge">${esc(item.question_uid)}</span>
+            <span class="badge branch">${esc(item.ug_branch)}</span>
+            <span class="badge part-a">Part A: ${esc(item.part_a_primary_metric)}</span>
+            <span class="badge part-b">Part B: ${esc(item.part_b_target_role)} &rarr; ${esc(item.part_b_role_skill)}</span>
+            <span class="badge level">Level ${item.part_b_skill_level}: ${esc(item.part_b_skill_level_name)} (${esc(item.part_b_skill_level_meaning)})</span>
+            <span class="badge">${esc(item.difficulty_level)} (${item.difficulty_score})</span>
+            <span class="badge">Quality: ${item.quality_score}</span>
+            <span class="badge">${esc(item.source_id)}</span>
+          </div>
+          ${ctxHtml}
+          <div class="q-text">${esc(item.question_text)}</div>
+          ${optsHtml}
+          <div class="exp-box"><strong>Explanation:</strong> ${esc(item.explanation)}</div>
+          <div class="scores">${scoresHtml}</div>
+        </div>`;
+    }).join('');
+  } catch (err) {
+    box.innerHTML = `<div class="q-card">Query error: ${esc(err.message)}</div>`;
+  }
+}
+
+initMeta();
+</script>
+</body>
+</html>

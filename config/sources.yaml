@@ -1,0 +1,345 @@
+# Source Registry Configuration
+# Defines permitted websites, public APIs, GitHub repositories, and open academic datasets
+# along with crawling rules, rate limits, robots.txt policies, and license metadata.
+
+sources:
+  # 1. Competitive Exam & Engineering Portals (Live Scrapy + BeautifulSoup)
+  - source_id: indiabix_live
+    name: IndiaBIX Engineering & Aptitude Portal
+    category: Competitive exam portals
+    crawler_type: scrapy
+    base_url: https://www.indiabix.com
+    robots_policy: obey
+    rate_limit_rps: 2.5
+    license: Public Educational Portal (robots.txt Allow all)
+    enabled: true
+    max_records: 2500
+    seed_paths:
+      - /mechanical-engineering/engineering-mechanics/
+      - /mechanical-engineering/thermodynamics/
+      - /mechanical-engineering/fluid-mechanics/
+      - /mechanical-engineering/strength-of-materials/
+      - /civil-engineering/building-materials/
+      - /civil-engineering/surveying/
+      - /civil-engineering/soil-mechanics-and-foundation-engineering/
+      - /civil-engineering/structural-analysis/
+      - /electrical-engineering/basic-electrical-engineering/
+      - /electrical-engineering/power-systems/
+      - /electrical-engineering/control-systems/
+      - /electronics-and-communication-engineering/digital-electronics/
+      - /electronics-and-communication-engineering/signals-and-systems/
+      - /computer-science/operating-systems-concepts/
+      - /computer-science/database-systems/
+      - /computer-science/networking/
+      - /chemical-engineering/chemical-engineering-basics/
+      - /chemical-engineering/heat-transfer/
+      - /biochemical-engineering/biotechnology/
+      - /aptitude/percentage/
+      - /aptitude/probability/
+      - /logical-reasoning/number-series/
+      - /logical-reasoning/logical-deduction/
+      - /verbal-ability/synonyms/
+      - /data-interpretation/table-charts/
+      - /database/sql-queries/
+
+  # 2. Public GitHub Technical Assessment Datasets
+  - source_id: github_linkedin_quizzes
+    name: Open Technical Role Skill Quizzes (GitHub)
+    category: Public github datasets
+    crawler_type: github
+    base_url: https://api.github.com/repos/Ebazhanov/linkedin-skill-assessments-quizzes
+    robots_policy: api_compliant
+    rate_limit_rps: 5.0
+    license: AGPL-3.0 (Open Source GitHub Repository)
+    enabled: true
+    max_records: 3500
+    topics:
+      - mysql
+      - t-sql
+      - nosql
+      - microsoft-excel
+      - google-analytics
+      - python
+      - r
+      - machine-learning
+      - aws
+      - microsoft-azure
+      - google-cloud-platform
+      - cybersecurity
+      - linux
+      - docker
+      - kubernetes
+      - git
+      - java
+      - c++
+      - javascript
+      - autocad
+      - matlab
+      - agile-methodologies
+      - hadoop
+      - rest-api
+      - object-oriented-programming
+      - bash
+      - scala
+      - power-bi
+      - tableau
+
+  # 3. Public Open Educational REST APIs
+  - source_id: opentdb_api
+    name: Open Trivia Database (STEM & CS API)
+    category: Open edu. repositories
+    crawler_type: api
+    base_url: https://opentdb.com/api.php
+    robots_policy: api_compliant
+    rate_limit_rps: 0.2
+    license: CC BY-SA 4.0
+    enabled: true
+    max_records: 500
+    categories: [17, 18, 19, 22, 30]
+
+  - source_id: trivia_api
+    name: The Trivia API (Science & Geography)
+    category: Open edu. repositories
+    crawler_type: api
+    base_url: https://the-trivia-api.com/v2/questions
+    robots_policy: api_compliant
+    rate_limit_rps: 1.0
+    license: Public Educational API
+    enabled: true
+    max_records: 400
+
+  # 4. University & Official Exam Open Datasets (HuggingFace)
+  - source_id: hf_mmlu_pro
+    name: MMLU-Pro College & Engineering Exam Benchmark
+    category: University question papers
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro
+    hf_repo: TIGER-Lab/MMLU-Pro
+    robots_policy: dataset_api
+    license: MIT
+    enabled: true
+    max_records: 12500
+
+  - source_id: hf_mmlu
+    name: MMLU 57-Subject University & Professional Exams
+    category: University question papers
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/cais/mmlu
+    hf_repo: cais/mmlu
+    robots_policy: dataset_api
+    license: MIT
+    enabled: true
+    max_records: 16500
+
+  - source_id: hf_epfl_cs
+    name: EPFL University Computer Science MCQA
+    category: University question papers
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/gabrieljimenez/epfl-computer-science-mcqa
+    hf_repo: gabrieljimenez/epfl-computer-science-mcqa
+    robots_policy: dataset_api
+    license: Open Academic
+    enabled: true
+    max_records: 1000
+
+  - source_id: hf_sciq
+    name: AllenAI SciQ Scientific Reasoning Bank
+    category: Open edu. repositories
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/allenai/sciq
+    hf_repo: allenai/sciq
+    robots_policy: dataset_api
+    license: CC BY-NC 3.0
+    enabled: true
+    max_records: 14000
+
+  - source_id: hf_ai2_arc
+    name: AllenAI ARC Science Exam Questions
+    category: Official exam websites
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/allenai/ai2_arc
+    hf_repo: allenai/ai2_arc
+    robots_policy: dataset_api
+    license: CC BY-SA 4.0
+    enabled: true
+    max_records: 8000
+
+  - source_id: hf_qasc
+    name: AllenAI QASC Multi-Hop Science Reasoning
+    category: Open edu. repositories
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/allenai/qasc
+    hf_repo: allenai/qasc
+    robots_policy: dataset_api
+    license: Apache-2.0
+    enabled: true
+    max_records: 10500
+
+  - source_id: hf_openbookqa
+    name: AllenAI OpenBookQA Science & Physical Reasoning
+    category: Open edu. repositories
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/allenai/openbookqa
+    hf_repo: allenai/openbookqa
+    robots_policy: dataset_api
+    license: Apache-2.0
+    enabled: true
+    max_records: 6000
+
+  - source_id: hf_scienceqa
+    name: ScienceQA Multimodal-Free Text STEM & Data Literacy
+    category: Open edu. repositories
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/derek-thomas/ScienceQA
+    hf_repo: derek-thomas/ScienceQA
+    robots_policy: dataset_api
+    license: CC BY-NC-SA 4.0
+    enabled: true
+    max_records: 9500
+
+  - source_id: hf_bbh
+    name: BIG-Bench Hard (Spatial, Logical, Algorithmic Reasoning)
+    category: Open edu. repositories
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/lukaemon/bbh
+    hf_repo: lukaemon/bbh
+    robots_policy: dataset_api
+    license: Apache-2.0
+    enabled: true
+    max_records: 7000
+
+  - source_id: hf_lsat
+    name: LSAT Analytical, Logical & Verbal Reasoning Exams
+    category: Official exam websites
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/tasksource/lsat-lr
+    hf_repo: tasksource/lsat-lr
+    robots_policy: dataset_api
+    license: Academic Open Benchmark
+    enabled: true
+    max_records: 9000
+
+  - source_id: hf_race
+    name: RACE Verbal Reading Comprehension Exam Bank
+    category: Official exam websites
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/ehovy/race
+    hf_repo: ehovy/race
+    robots_policy: dataset_api
+    license: Academic Open Benchmark
+    enabled: true
+    max_records: 11000
+
+  - source_id: hf_wmdp
+    name: WMDP Cybersecurity, Bioengineering & Chemical Benchmarks
+    category: Open edu. repositories
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/cais/wmdp
+    hf_repo: cais/wmdp
+    robots_policy: dataset_api
+    license: MIT
+    enabled: true
+    max_records: 4000
+
+  - source_id: hf_electrical_eng
+    name: Electrical Engineering Open Q&A Dataset
+    category: Eng. learning platforms
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/STEM-AI-mtl/Electrical-engineering
+    hf_repo: STEM-AI-mtl/Electrical-engineering
+    robots_policy: dataset_api
+    license: Open Educational
+    enabled: true
+    max_records: 1200
+
+  - source_id: hf_aptitude_qa
+    name: Technical & General Placement Aptitude Dataset
+    category: Competitive exam portals
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/Prathamesh25/aptitude-qa-dataset
+    hf_repo: Prathamesh25/aptitude-qa-dataset
+    robots_policy: dataset_api
+    license: Open Educational
+    enabled: true
+    max_records: 2000
+
+  - source_id: hf_gsm8k
+    name: GSM8K Quantitative & Applied Math Reasoning
+    category: Open edu. repositories
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/openai/gsm8k
+    hf_repo: openai/gsm8k
+    robots_policy: dataset_api
+    license: MIT
+    enabled: true
+    max_records: 9000
+
+  - source_id: hf_hendrycks_math
+    name: Competition MATH (Algebra, Geometry, Statistics, Calculus)
+    category: Competitive exam portals
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/EleutherAI/hendrycks_math
+    hf_repo: EleutherAI/hendrycks_math
+    robots_policy: dataset_api
+    license: MIT
+    enabled: true
+    max_records: 12500
+
+  - source_id: hf_gretel_sql
+    name: Gretel Multi-Domain SQL & Data Analytics Task Bank
+    category: Eng. learning platforms
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/gretelai/synthetic_text_to_sql
+    hf_repo: gretelai/synthetic_text_to_sql
+    robots_policy: dataset_api
+    license: Apache-2.0
+    enabled: true
+    max_records: 16000
+
+  - source_id: hf_python_code
+    name: Python Programming & Computational Thinking Bank
+    category: Eng. learning platforms
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/iamtarun/python_code_instructions_18k_alpaca
+    hf_repo: iamtarun/python_code_instructions_18k_alpaca
+    robots_policy: dataset_api
+    license: MIT
+    enabled: true
+    max_records: 8500
+
+  - source_id: hf_medmcqa_biotech
+    name: MedMCQA Biomedical, Biotech, Genetics & Pharma Exam Bank
+    category: Competitive exam portals
+    crawler_type: hf_dataset
+    base_url: https://huggingface.co/datasets/openlifescienceai/medmcqa
+    hf_repo: openlifescienceai/medmcqa
+    robots_policy: dataset_api
+    license: MIT
+    enabled: true
+    max_records: 9000
+
+  # 5. Pluggable JS / Firecrawl Sources (Configurable in Source Registry)
+  - source_id: playwright_js_portal
+    name: JS-Rendered Educational Portal Worker (Playwright)
+    category: Eng. learning platforms
+    crawler_type: playwright
+    base_url: https://www.indiabix.com
+    robots_policy: obey
+    rate_limit_rps: 1.0
+    license: Permitted Educational Portal
+    enabled: true
+    max_records: 100
+    seed_paths:
+      - /data-interpretation/bar-charts/
+      - /data-interpretation/pie-charts/
+
+  - source_id: firecrawl_structured_extractor
+    name: Firecrawl Structured Extraction Endpoint (Optional API Key)
+    category: Official exam websites
+    crawler_type: firecrawl
+    base_url: https://api.firecrawl.dev/v1/scrape
+    robots_policy: obey
+    rate_limit_rps: 1.0
+    license: API-governed
+    enabled: false
+    max_records: 500
