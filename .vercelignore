@@ -1,0 +1,11 @@
+.venv
+.env
+.env.*
+data
+output
+src
+scripts
+config
+requirements.txt
+__pycache__
+*.py
