@@ -6,8 +6,8 @@ let cachedDb = null;
 async function getDb() {
   if (cachedDb) return cachedDb;
 
-  const uri = process.env.MONGODB_URI;
-  const dbName = process.env.MONGODB_DB_NAME || "question_db";
+  const uri = (process.env.MONGODB_URI || "").trim();
+  const dbName = (process.env.MONGODB_DB_NAME || "question_db").trim();
   if (!uri) {
     throw new Error("MONGODB_URI environment variable is not configured.");
   }
